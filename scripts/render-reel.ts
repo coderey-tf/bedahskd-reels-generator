@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import {
   access,
   copyFile,
@@ -90,7 +91,21 @@ try {
     outDir: path.join(work, 'bundle'),
     publicDir: stagedPublic,
   });
-  const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE ?? null;
+  const installedChrome =
+    process.platform === 'win32'
+      ? [
+          process.env.ProgramFiles,
+          process.env['ProgramFiles(x86)'],
+          process.env.LOCALAPPDATA,
+        ]
+          .filter((directory) => directory !== undefined)
+          .map((directory) =>
+            path.join(directory, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+          )
+          .find(existsSync)
+      : undefined;
+  const browserExecutable =
+    process.env.REMOTION_BROWSER_EXECUTABLE ?? installedChrome ?? null;
   const browser = await openBrowser('chrome', { browserExecutable });
   const scenes = new Map<ReelSlide, string>();
   const stagedVideo = path.join(work, 'video.mp4');
@@ -120,9 +135,21 @@ try {
 
     if (!scenesOnly) {
       const confettiProps = { tryout: { ...tryout, still: 'confetti' } };
-      const confettiComposition = await selectComposition({serveUrl, id: 'BedahSKDReel', inputProps: confettiProps, puppeteerInstance: browser});
-      await renderStill({composition: confettiComposition, inputProps: confettiProps, serveUrl, frame: 0,
-        imageFormat: 'png', output: path.join(work, 'confetti.png'), puppeteerInstance: browser});
+      const confettiComposition = await selectComposition({
+        serveUrl,
+        id: 'BedahSKDReel',
+        inputProps: confettiProps,
+        puppeteerInstance: browser,
+      });
+      await renderStill({
+        composition: confettiComposition,
+        inputProps: confettiProps,
+        serveUrl,
+        frame: 0,
+        imageFormat: 'png',
+        output: path.join(work, 'confetti.png'),
+        puppeteerInstance: browser,
+      });
     }
   } finally {
     await browser.close(true, 'info', false);
@@ -130,7 +157,13 @@ try {
 
   if (!scenesOnly) {
     console.log(`Menyusun sembilan segmen ${source.id}…`);
-    await assembleReel({work, output: stagedVideo, audio: path.join(audio, 'narration_mix.m4a'), scenes, segments: prepared.segments});
+    await assembleReel({
+      work,
+      output: stagedVideo,
+      audio: path.join(audio, 'narration_mix.m4a'),
+      scenes,
+      segments: prepared.segments,
+    });
   }
   await mkdir(publicScenes, { recursive: true });
   for (const name of scenes.values())

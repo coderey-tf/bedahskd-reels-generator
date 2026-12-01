@@ -33,3 +33,11 @@ SRT is parsed during registry generation and embedded as millisecond cue data. C
 ## Release safety
 
 Draft content can be rendered for review, but rendering does not grant editorial approval. Existing MP4 outputs are not overwritten unless `--overwrite` is explicitly provided.
+
+## Alur Reel Tryout dari JSON
+
+`reels/<id>.json` → skema yang memeriksa lima opsi dan kunci → enam WAV → FFprobe dan timeline → enam PNG dari composition `BedahSKDReel` → penyusunan MP4 dan pemeriksaan media dengan FFmpeg/FFprobe.
+
+Skema menyimpan teks spreadsheet dan naskah narasi di field yang berbeda. Topik menentukan layout visual, sementara durasi audio menentukan panjang video. Narasi opsi dan pembahasan memperlihatkan kembali slide soal dan opsi. CTA menempati 201 frame dan outro menggunakan setidaknya 98 frame. Jika audio CTA lebih panjang, outro bertambah agar narasi utuh.
+
+Konten V2 yang sudah ada memakai registry, template Question Breakdown atau Concept Explainer, dan timeline scene dari konfigurasi. Jalur Tryout memakai composition Remotion yang sama dengan input JSON dan timeline hasil pengukuran. Topik TIU Verbal Analogi punya layout sendiri. Soal berbasis teks, termasuk contoh Soal Cerita, memakai layout kartu yang sama. Visual seperti langkah hitung atau grafik deret dapat ditambahkan per template dan dipakai ulang untuk soal dengan struktur yang sama.

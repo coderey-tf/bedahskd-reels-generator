@@ -97,7 +97,7 @@ pnpm render:reel --config reels/q34.json
 
 Salin konfigurasi contoh di `reels/` untuk menambah soal. Isi soal, opsi A–E, kunci, dan pembahasan persis dari spreadsheet Tryout 1. Tulis lima baris narasi untuk hook, soal, opsi, pembahasan, dan jawaban. Gunakan baris keenam dari contoh sebagai CTA tetap. `kampanye` bisa diisi khusus untuk tracking Threads dan secara default mengikuti nomor soal.
 
-Perintah menghasilkan MP4 1080×1920 pada 30 fps, cover dari scene pertama, timeline JSON, dan caption Instagram serta Threads di `out/`. Enam PNG tersimpan di `public/scenes-<id>/` dan audio di `public/audio/<id>/`. Durasi sembilan segmen diukur dari WAV dengan FFprobe. Render berjalan dengan concurrency 1.
+Perintah menghasilkan MP4 1080×1920 pada 30 fps, cover dari scene pertama, timeline JSON, dan caption Instagram serta Threads di `out/`. Enam PNG dari Remotion tersimpan di `public/scenes-<id>/` dan audio di `public/audio/<id>/`. FFprobe mengukur durasi WAV untuk menyusun sembilan segmen. Remotion merender PNG satu per satu dan FFmpeg menyusun MP4 dengan satu thread encoder.
 
 - Windows memakai TTS bahasa Indonesia yang terpasang. Verifikasi lokal memakai Microsoft Andika.
 - `--audio-dir <folder>` memakai enam rekaman `line1.wav` sampai `line6.wav`.

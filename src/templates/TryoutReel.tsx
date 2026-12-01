@@ -232,19 +232,23 @@ function TryoutSlide({
 
 export const TryoutReel: React.FC<TryoutReelProps> = ({ source, segments, still }) => (
   <>
-    {still === 'confetti' ? <Confetti count={32} /> : segments.map((segment) => (
-      <Sequence
-        key={segment.from}
-        from={segment.from}
-        durationInFrames={segment.duration}
-      >
-        <TryoutSlide
-          source={source}
-          slide={segment.slide}
-          confetti={!still && segment.confetti}
-        />
-      </Sequence>
-    ))}
+    {still === 'confetti' ? (
+      <Confetti count={32} />
+    ) : (
+      segments.map((segment) => (
+        <Sequence
+          key={segment.from}
+          from={segment.from}
+          durationInFrames={segment.duration}
+        >
+          <TryoutSlide
+            source={source}
+            slide={segment.slide}
+            confetti={!still && segment.confetti}
+          />
+        </Sequence>
+      ))
+    )}
     {!still && <Track src={staticFile(`audio/${source.id}/narration_mix.m4a`)} />}
   </>
 );
