@@ -1,0 +1,27 @@
+{
+  "id": "q61",
+  "no_soal": 61,
+  "subtes": "TIU",
+  "topik": "Soal Cerita",
+  "label": "SOAL TRYOUT 1 • Q61",
+  "soal": "Harga 3 buku dan 2 pensil adalah Rp34.000. Harga 1 buku adalah Rp10.000. Harga 1 pensil adalah berapa?",
+  "opsi": [
+    "Rp1.000",
+    "Rp2.000",
+    "Rp3.000",
+    "Rp4.000",
+    "Rp5.000"
+  ],
+  "kunci": "B",
+  "kunci_teks": "Rp2.000",
+  "pembahasan": "3 buku = 30.000. Sisa untuk 2 pensil = 4.000, jadi 1 pensil = 2.000. Opsi lain tidak memenuhi total 34.000 jika dicek kembali.",
+  "narasi": [
+    "Kalau tahu harga bukunya, bisa cari harga satu pensil? Coba jawab sebelum pembahasan!",
+    "Harga tiga buku dan dua pensil tiga puluh empat ribu rupiah. Satu buku sepuluh ribu. Berapa harga satu pensil?",
+    "A, seribu. B, dua ribu. C, tiga ribu. D, empat ribu. E, lima ribu rupiah. Pilih sekarang!",
+    "Tiga buku harganya tiga puluh ribu. Sisanya empat ribu untuk dua pensil. Bagi dua, hasilnya dua ribu untuk satu pensil. Pilihan lainnya tidak menghasilkan total tiga puluh empat ribu.",
+    "Jawabannya B, dua ribu rupiah untuk satu pensil.",
+    "Mau latihan? Coba seratus sepuluh soal Tryout Gratis Bedah SKD: TWK, TIU, TKP dalam seratus menit. Dapatkan peta kelemahanmu. Link di bio, gratis!"
+  ],
+  "kampanye": "04"
+}

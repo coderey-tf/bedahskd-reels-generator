@@ -18,6 +18,7 @@
     "validate": "pnpm run registry && tsx scripts/validate-content.ts",
     "smoke": "node scripts/smoke-check.mjs",
     "render": "pnpm run registry && tsx scripts/render-content.ts",
+    "render:reel": "tsx scripts/render-reel.ts",
     "export": "pnpm run registry && tsx scripts/export-content.ts",
     "thumbnail": "tsx scripts/generate-thumbnail.ts",
     "qa": "pnpm run registry && tsx scripts/quality-check.ts",

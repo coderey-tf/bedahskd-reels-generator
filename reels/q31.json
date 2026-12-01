@@ -1,0 +1,38 @@
+{
+  "id": "q31",
+  "no_soal": 31,
+  "subtes": "TIU",
+  "topik": "Verbal Analogi",
+  "label": "SOAL TRYOUT 1 • Q31",
+  "soal": "BUKU : HALAMAN = RUMAH : ...",
+  "opsi": [
+    "Atap",
+    "Ruangan",
+    "Pintu",
+    "Pondasi",
+    "Dinding"
+  ],
+  "kunci": "B",
+  "kunci_teks": "Ruangan",
+  "pembahasan": "Halaman adalah bagian penyusun buku, ruangan adalah bagian penyusun rumah. Atap, pintu, pondasi, dan dinding juga bagian rumah, tetapi ruangan paling sejajar dengan halaman sebagai unit isi di dalamnya. Pengecoh lain adalah bagian fisik luar atau penopang, bukan unit isi.",
+  "narasi": [
+    "Analogi ini kelihatan mudah, tapi pengecohnya licin. Coba tebak dulu!",
+    "Buku banding halaman, sama dengan rumah banding apa?",
+    "A, Atap. B, Ruangan. C, Pintu. D, Pondasi. E, Dinding. Pilih sekarang!",
+    "Halaman adalah unit isi buku. Ruangan adalah unit isi rumah. Atap, pintu, pondasi, dan dinding juga bagian rumah, tapi hubungannya tidak sejajar seperti halaman dan buku.",
+    "Jawabannya B, Ruangan. Hubungannya harus sejajar.",
+    "Mau latihan? Coba seratus sepuluh soal Tryout Gratis Bedah SKD: TWK, TIU, TKP dalam seratus menit. Dapatkan peta kelemahanmu. Link di bio, gratis!"
+  ],
+  "kampanye": "03",
+  "tampilan": {
+    "catatanJawaban": "Jangan terpancing bagian rumah yang sama. Uji kesetaraan hubungannya.",
+    "caption": [
+      "Analogi ini kelihatan mudah, tapi pengecohnya licin. Coba tebak dulu!",
+      "Buku banding halaman, sama dengan rumah banding apa?",
+      "A Atap • B Ruangan • C Pintu • D Pondasi • E Dinding. Pilih sekarang!",
+      "Halaman itu unit isi buku. Pasangannya harus unit isi juga!",
+      "Jawabannya B, Ruangan. Hubungannya harus sejajar.",
+      "Tryout 110 soal, 100 menit, lengkap TWK, TIU, TKP, plus peta kelemahan. Gratis!"
+    ]
+  }
+}

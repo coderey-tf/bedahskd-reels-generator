@@ -60,7 +60,7 @@ console.log('Bundling Remotion project…');
 const serveUrl = await bundle({entryPoint: path.resolve(root, 'src/index.ts')});
 const inputProps = {contentId};
 console.log('Selecting composition…');
-const composition = await selectComposition({serveUrl, id: 'BedahSKDReels', inputProps});
+const composition = await selectComposition({serveUrl, id: 'BedahSKDReel', inputProps});
 console.log(
   `Rendering ${contentId}${previewMode ? ' (preview)' : ''}: ${composition.durationInFrames} frames (${resolvedCrf !== undefined ? `CRF ${resolvedCrf}` : `videoBitrate ${resolvedVideoBitrate}`})…`,
 );

@@ -1,0 +1,26 @@
+{
+  "id": "q34",
+  "no_soal": 34,
+  "subtes": "TIU",
+  "topik": "Verbal Analogi",
+  "label": "SOAL TRYOUT 1 • Q34",
+  "soal": "PAGI : FAJAR = SENJA : ...",
+  "opsi": [
+    "Siang",
+    "Malam",
+    "Magrib",
+    "Terang",
+    "Gelap"
+  ],
+  "kunci": "C",
+  "kunci_teks": "Magrib",
+  "pembahasan": "Fajar menandai awal pagi, magrib menandai waktu senja menjelang malam. Siang dan malam adalah waktu yang lebih luas, terang dan gelap adalah keadaan cahaya, bukan penanda waktu yang sejajar dengan fajar.",
+  "narasi": [
+    "Analogi waktu ini kelihatan mudah, tapi pengecohnya licin. Coba tebak dulu sebelum lanjut!",
+    "Pagi banding fajar, sama dengan senja banding apa?",
+    "A, Siang. B, Malam. C, Magrib. D, Terang. E, Gelap. Pilih sekarang!",
+    "Caranya cari hubungan yang sama. Fajar itu penanda awal pagi, jadi pasangan senja harus penanda awal malam, yaitu magrib. Siang dan malam itu rentang waktu yang luas, terang dan gelap itu keadaan cahaya, bukan penanda waktu.",
+    "Jawabannya C, Magrib. Yang jawab Malam ketipu, karena malam itu rentang waktu, padahal yang dicari penanda awalnya, sama seperti fajar.",
+    "Mau latihan? Coba seratus sepuluh soal Tryout Gratis Bedah SKD: TWK, TIU, TKP dalam seratus menit. Dapatkan peta kelemahanmu. Link di bio, gratis!"
+  ]
+}

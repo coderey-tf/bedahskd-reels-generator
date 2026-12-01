@@ -88,6 +88,27 @@ pnpm test
 
 ### Rendering
 
+#### Reel Tryout dari satu JSON
+
+```powershell
+pnpm render:reel --config reels/q32.json
+pnpm render:reel --config reels/q34.json
+```
+
+Salin konfigurasi contoh di `reels/` untuk menambah soal. Isi soal, opsi A–E, kunci, dan pembahasan persis dari spreadsheet Tryout 1. Tulis lima baris narasi untuk hook, soal, opsi, pembahasan, dan jawaban. Gunakan baris keenam dari contoh sebagai CTA tetap. `kampanye` bisa diisi khusus untuk tracking Threads dan secara default mengikuti nomor soal.
+
+Perintah menghasilkan MP4 1080×1920 pada 30 fps, cover dari scene pertama, timeline JSON, dan caption Instagram serta Threads di `out/`. Enam PNG tersimpan di `public/scenes-<id>/` dan audio di `public/audio/<id>/`. Durasi sembilan segmen diukur dari WAV dengan FFprobe. Render berjalan dengan concurrency 1.
+
+- Windows memakai TTS bahasa Indonesia yang terpasang. Verifikasi lokal memakai Microsoft Andika.
+- `--audio-dir <folder>` memakai enam rekaman `line1.wav` sampai `line6.wav`.
+- `--tts gemini` memakai konfigurasi Gemini proyek dan mengirim teks narasi ke layanan tersebut.
+- `--scenes-only` menghasilkan enam PNG untuk memeriksa layout tanpa membuat audio atau MP4.
+- `--overwrite` mengganti MP4 yang sudah ada. Jika Chrome terpasang dan Remotion perlu diarahkan ke sana, set `REMOTION_BROWSER_EXECUTABLE` ke lokasi `chrome.exe`.
+
+Template Tryout punya layout khusus Analogi Verbal dan layout kartu teks untuk topik lain seperti Soal Cerita. Template Question Breakdown di `content/` menyediakan visual khusus deret angka dan aritmetika. Template Concept Explainer menyediakan alur materi dan contoh. Ketiganya dirender melalui composition `BedahSKDReel`.
+
+#### Konten Studio V2
+
 ```bash
 # Render a draft or approved content item
 pnpm run render -- --content tiu-deret-angka-001

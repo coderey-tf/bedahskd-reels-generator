@@ -9,6 +9,7 @@
 import {existsSync} from 'node:fs';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 
 const API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
 const TTS_MODEL = 'gemini-3.8-flash-tts';
@@ -67,7 +68,7 @@ export const SCENE_SEGMENTS = [
   },
 ];
 
-async function resolveGeminiApiKey(rootDir) {
+export async function resolveGeminiApiKey(rootDir) {
   if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY.trim();
   const envPath = path.join(rootDir, '.env');
   if (!existsSync(envPath)) return '';
@@ -81,7 +82,7 @@ async function resolveGeminiApiKey(rootDir) {
   return '';
 }
 
-async function synthesizeSegment(apiKey, segment) {
+export async function synthesizeSegment(apiKey, segment) {
   const maxAttempts = 4;
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     const response = await fetch(`${API_BASE}/interactions`, {
@@ -205,7 +206,9 @@ async function main() {
   console.log('\nRaw scene clips generated. Listen and inspect before mastering/concatenation.');
 }
 
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message : String(error));
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exit(1);
+  });
+}

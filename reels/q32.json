@@ -1,0 +1,26 @@
+{
+  "id": "q32",
+  "no_soal": 32,
+  "subtes": "TIU",
+  "topik": "Verbal Analogi",
+  "label": "SOAL TRYOUT 1 • Q32",
+  "soal": "GURU : MENGAJAR = DOKTER : ...",
+  "opsi": [
+    "Rumah sakit",
+    "Pasien",
+    "Mengobati",
+    "Obat",
+    "Stetoskop"
+  ],
+  "kunci": "C",
+  "kunci_teks": "Mengobati",
+  "pembahasan": "Hubungan kata pertama adalah pelaku dengan pekerjaan utamanya. Guru bekerja mengajar, dokter bekerja mengobati. Rumah sakit adalah tempat, pasien adalah objek, obat dan stetoskop adalah alat, bukan pekerjaan.",
+  "narasi": [
+    "Analogi ini kelihatan mudah, tapi pengecohnya licin. Coba tebak dulu sebelum lanjut!",
+    "Guru banding mengajar, sama dengan dokter banding apa?",
+    "A, Rumah sakit. B, Pasien. C, Mengobati. D, Obat. E, Stetoskop. Pilih sekarang!",
+    "Caranya cari hubungan yang sama. Guru pekerjaannya mengajar, jadi pasangan dokter harus pekerjaannya juga, yaitu mengobati. Rumah sakit itu tempat, pasien itu objek, obat dan stetoskop itu alat, bukan pekerjaan.",
+    "Jawabannya C, Mengobati. Yang jawab Pasien ketipu, karena pasien itu yang diobati, bukan pekerjaannya.",
+    "Mau latihan? Coba seratus sepuluh soal Tryout Gratis Bedah SKD: TWK, TIU, TKP dalam seratus menit. Dapatkan peta kelemahanmu. Link di bio, gratis!"
+  ]
+}
