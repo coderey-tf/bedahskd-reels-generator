@@ -1,0 +1,309 @@
+{
+  "totalFrames": 2101,
+  "fps": 30,
+  "totalDurationSec": 70.03333333333333,
+  "hookTiming": {
+    "durationSec": 4.338,
+    "contrastStartFrame": 50,
+    "cue1EndFrame": 87,
+    "cue2StartFrame": 96
+  },
+  "ctaAudioStatus": "pending_quota",
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 120,
+      "endMs": 2908,
+      "text": "Deret ini terlihat mudah, tapi banyak yang keliru."
+    },
+    {
+      "index": 2,
+      "startMs": 3201,
+      "endMs": 4458,
+      "text": "Coba jawab sebelum pembahasan!"
+    },
+    {
+      "index": 3,
+      "startMs": 4920,
+      "endMs": 10485,
+      "text": "Dua, lima, sepuluh, tujuh belas, dua puluh enam."
+    },
+    {
+      "index": 4,
+      "startMs": 11101,
+      "endMs": 12189,
+      "text": "Berikutnya berapa?"
+    },
+    {
+      "index": 5,
+      "startMs": 12857,
+      "endMs": 16672,
+      "text": "A, tiga puluh tiga. B, tiga puluh lima."
+    },
+    {
+      "index": 6,
+      "startMs": 17237,
+      "endMs": 21263,
+      "text": "C, tiga puluh tujuh. D, tiga puluh sembilan."
+    },
+    {
+      "index": 7,
+      "startMs": 21820,
+      "endMs": 24804,
+      "text": "E, empat puluh satu. Pilih sekarang!"
+    },
+    {
+      "index": 8,
+      "startMs": 25377,
+      "endMs": 30066,
+      "text": "Cari selisihnya: tiga, lima, tujuh, sembilan."
+    },
+    {
+      "index": 9,
+      "startMs": 30418,
+      "endMs": 37091,
+      "text": "Selisih bertambah dua dan membentuk bilangan ganjil berurutan."
+    },
+    {
+      "index": 10,
+      "startMs": 37787,
+      "endMs": 40455,
+      "text": "Jadi selisih berikutnya sebelas."
+    },
+    {
+      "index": 11,
+      "startMs": 41193,
+      "endMs": 46314,
+      "text": "Dua puluh enam tambah sebelas sama dengan tiga puluh tujuh."
+    },
+    {
+      "index": 12,
+      "startMs": 47033,
+      "endMs": 49576,
+      "text": "Jawabannya C, tiga puluh tujuh."
+    },
+    {
+      "index": 13,
+      "startMs": 50401,
+      "endMs": 53253,
+      "text": "Jangan terpancing pola yang hanya cocok di awal."
+    },
+    {
+      "index": 14,
+      "startMs": 53848,
+      "endMs": 56391,
+      "text": "Pola harus konsisten untuk semua angka."
+    },
+    {
+      "index": 15,
+      "startMs": 56953,
+      "endMs": 61499,
+      "text": "Mau latihan? Coba seratus sepuluh soal Tryout Gratis Bedah SKD."
+    },
+    {
+      "index": 16,
+      "startMs": 62025,
+      "endMs": 65519,
+      "text": "TWK, TIU, TKP dalam seratus menit."
+    },
+    {
+      "index": 17,
+      "startMs": 65674,
+      "endMs": 67318,
+      "text": "Dapatkan peta kelemahanmu."
+    },
+    {
+      "index": 18,
+      "startMs": 67939,
+      "endMs": 69385,
+      "text": "Link di bio, gratis!"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "fileName": "scene-01-hook.wav",
+      "startFrame": 0,
+      "durationInFrames": 146,
+      "transitionToNextFrames": 8,
+      "clipStartGlobalSec": 0.12,
+      "rawDurationSec": 4.65,
+      "trimmedDurationSec": 4.338,
+      "phrases": [
+        {
+          "text": "Deret ini terlihat mudah, tapi banyak yang keliru.",
+          "localStartSec": 0,
+          "localEndSec": 2.528333
+        },
+        {
+          "text": "Coba jawab sebelum pembahasan!",
+          "localStartSec": 2.974333,
+          "localEndSec": 4.347708
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "fileName": "scene-02-question.wav",
+      "startFrame": 138,
+      "durationInFrames": 244,
+      "transitionToNextFrames": 8,
+      "clipStartGlobalSec": 4.92,
+      "rawDurationSec": 7.74,
+      "trimmedDurationSec": 7.41,
+      "phrases": [
+        {
+          "text": "Dua, lima, sepuluh, tujuh belas, dua puluh enam.",
+          "localStartSec": 0,
+          "localEndSec": 5.56525
+        },
+        {
+          "text": "Berikutnya berapa?",
+          "localStartSec": 6.180958,
+          "localEndSec": 7.269333
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "fileName": "scene-03-options.wav",
+      "startFrame": 374,
+      "durationInFrames": 383,
+      "transitionToNextFrames": 8,
+      "clipStartGlobalSec": 12.857,
+      "rawDurationSec": 12.1,
+      "trimmedDurationSec": 11.938,
+      "phrases": [
+        {
+          "text": "A, tiga puluh tiga. B, tiga puluh lima.",
+          "localStartSec": 0,
+          "localEndSec": 3.8158329999999996
+        },
+        {
+          "text": "C, tiga puluh tujuh. D, tiga puluh sembilan.",
+          "localStartSec": 4.379958,
+          "localEndSec": 8.405999999999999
+        },
+        {
+          "text": "E, empat puluh satu. Pilih sekarang!",
+          "localStartSec": 8.963750000000001,
+          "localEndSec": 11.9475
+        }
+      ]
+    },
+    {
+      "id": "explanation",
+      "fileName": "scene-04-explanation.wav",
+      "startFrame": 749,
+      "durationInFrames": 658,
+      "transitionToNextFrames": 8,
+      "clipStartGlobalSec": 25.377,
+      "rawDurationSec": 21.29,
+      "trimmedDurationSec": 21.071,
+      "phrases": [
+        {
+          "text": "Cari selisihnya: tiga, lima, tujuh, sembilan.",
+          "localStartSec": 0,
+          "localEndSec": 4.689083
+        },
+        {
+          "text": "Selisih bertambah dua dan membentuk bilangan ganjil berurutan.",
+          "localStartSec": 5.0415,
+          "localEndSec": 11.714042
+        },
+        {
+          "text": "Jadi selisih berikutnya sebelas.",
+          "localStartSec": 12.410125,
+          "localEndSec": 15.078541999999999
+        },
+        {
+          "text": "Dua puluh enam tambah sebelas sama dengan tiga puluh tujuh.",
+          "localStartSec": 15.816458,
+          "localEndSec": 20.937832999999998
+        }
+      ]
+    },
+    {
+      "id": "answer-reveal",
+      "fileName": "scene-05-answer-reveal.wav",
+      "startFrame": 1399,
+      "durationInFrames": 306,
+      "transitionToNextFrames": 9,
+      "clipStartGlobalSec": 47.033,
+      "rawDurationSec": 9.45,
+      "trimmedDurationSec": 9.347,
+      "phrases": [
+        {
+          "text": "Jawabannya C, tiga puluh tujuh.",
+          "localStartSec": 0,
+          "localEndSec": 2.542833
+        },
+        {
+          "text": "Jangan terpancing pola yang hanya cocok di awal.",
+          "localStartSec": 3.3675,
+          "localEndSec": 6.219208
+        },
+        {
+          "text": "Pola harus konsisten untuk semua angka.",
+          "localStartSec": 6.814333,
+          "localEndSec": 9.357292
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "fileName": "scene-06-cta.wav",
+      "startFrame": 1696,
+      "durationInFrames": 405,
+      "transitionToNextFrames": 0,
+      "clipStartGlobalSec": 56.953,
+      "rawDurationSec": 12.62,
+      "trimmedDurationSec": 12.422,
+      "phrases": [
+        {
+          "text": "Mau latihan? Coba seratus sepuluh soal Tryout Gratis Bedah SKD.",
+          "localStartSec": 0,
+          "localEndSec": 4.545292
+        },
+        {
+          "text": "TWK, TIU, TKP dalam seratus menit.",
+          "localStartSec": 5.071458000000001,
+          "localEndSec": 8.566125
+        },
+        {
+          "text": "Dapatkan peta kelemahanmu.",
+          "localStartSec": 8.720292,
+          "localEndSec": 10.365082999999998
+        },
+        {
+          "text": "Link di bio, gratis!",
+          "localStartSec": 10.9855,
+          "localEndSec": 12.431708
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "hookVoiceCandidate": {
+      "integratedLufs": -16,
+      "lra": 0.6,
+      "truePeakDbfs": -1.5,
+      "durationSec": 4.338,
+      "sampleRate": 48000,
+      "channels": 2,
+      "codec": "pcm_s16le",
+      "sizeBytes": 832974
+    },
+    "ctaVoiceStatus": "pending_quota",
+    "audioRefinementPreview": {
+      "integratedLufs": -16,
+      "lra": 2.8,
+      "truePeakDbfs": -1.5,
+      "durationSec": 70.033292,
+      "sampleRate": 48000,
+      "channels": 2,
+      "codec": "pcm_s16le",
+      "sizeBytes": 13446470
+    }
+  }
+}

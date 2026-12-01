@@ -1,0 +1,55 @@
+{
+  "name": "bedahskd-remotion-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Data-driven educational Reels production system for BedahSKD",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=22.16.0 <23"
+  },
+  "scripts": {
+    "registry": "node scripts/generate-content-registry.mjs",
+    "studio": "pnpm run registry && remotion studio src/index.ts",
+    "build:ui": "vite build",
+    "studio:api": "tsx scripts/local-studio-server.ts",
+    "studio:web": "vite",
+    "app": "pnpm run registry && pnpm run build:ui && tsx scripts/local-studio-server.ts",
+    "validate": "pnpm run registry && tsx scripts/validate-content.ts",
+    "smoke": "node scripts/smoke-check.mjs",
+    "render": "pnpm run registry && tsx scripts/render-content.ts",
+    "export": "pnpm run registry && tsx scripts/export-content.ts",
+    "thumbnail": "tsx scripts/generate-thumbnail.ts",
+    "qa": "pnpm run registry && tsx scripts/quality-check.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test:core": "node --test tests/core.test.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.53",
+    "@remotion/cli": "4.0.53",
+    "@remotion/player": "4.0.53",
+    "@remotion/renderer": "4.0.53",
+    "@remotion/transitions": "4.0.53",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.53",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.22.0",
+    "@types/node": "22.13.10",
+    "@types/react": "18.3.18",
+    "@vitejs/plugin-react": "^4.7.0",
+    "eslint": "9.22.0",
+    "prettier": "3.5.3",
+    "tsx": "4.19.3",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.26.1",
+    "vite": "^6.4.6",
+    "vitest": "3.1.1"
+  }
+}

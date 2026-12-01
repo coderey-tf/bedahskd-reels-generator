@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tiu-deret-angka-001",
+  "status": "draft",
+  "title": "Bedah Soal Deret Angka",
+  "category": "TIU",
+  "topic": "Deret Angka",
+  "template": "question-breakdown",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "expectedDurationInFrames": 1803
+  },
+  "brand": {
+    "theme": "bedahskd",
+    "mascot": true,
+    "progressBar": true
+  },
+  "audio": {
+    "voiceover": "content/tiu-deret-angka-001/audio/voiceover.wav",
+    "backgroundMusic": "content/tiu-deret-angka-001/audio/background-music.wav",
+    "referenceMix": "content/tiu-deret-angka-001/audio/narration_mix-reference.m4a",
+    "voiceoverVolume": 1,
+    "musicVolume": 0.12,
+    "ducking": false
+  },
+  "question": {
+    "type": "number-sequence",
+    "text": "Berapa angka berikutnya?",
+    "numbers": [2, 5, 10, 17, 26],
+    "options": [
+      {"label": "A", "value": 33},
+      {"label": "B", "value": 35},
+      {"label": "C", "value": 37},
+      {"label": "D", "value": 39},
+      {"label": "E", "value": 41}
+    ],
+    "correctAnswer": "C"
+  },
+  "explanation": {
+    "type": "number-sequence",
+    "differences": [3, 5, 7, 9],
+    "nextDifference": 11,
+    "result": 37,
+    "steps": [
+      "Identifikasi selisih setiap angka.",
+      "Temukan kenaikan pola selisih.",
+      "Tentukan selisih berikutnya, yaitu 11.",
+      "Tambahkan 11 pada angka terakhir: 26 + 11 = 37."
+    ],
+    "keyTakeaway": "Pola harus konsisten untuk semua angka."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "durationInFrames": 189,
+      "transitionToNextFrames": 8,
+      "props": {
+        "headline": "DERET INI TERLIHAT MUDAH",
+        "highlight": "TAPI BANYAK YANG KELIRU",
+        "supportingText": "Coba jawab sebelum pembahasan!"
+      }
+    },
+    {
+      "id": "question",
+      "type": "question",
+      "durationInFrames": 183,
+      "transitionToNextFrames": 8,
+      "props": {
+        "prompt": "Berikutnya berapa?",
+        "visualizer": "number-sequence"
+      }
+    },
+    {
+      "id": "options",
+      "type": "options",
+      "durationInFrames": 344,
+      "transitionToNextFrames": 8,
+      "props": {
+        "instruction": "Pilih sekarang!",
+        "revealCorrectAnswer": false,
+        "stagger": true
+      }
+    },
+    {
+      "id": "explanation",
+      "type": "explanation",
+      "durationInFrames": 459,
+      "transitionToNextFrames": 8,
+      "props": {
+        "visualizer": "number-sequence",
+        "showDifferences": true,
+        "showStepByStep": true
+      }
+    },
+    {
+      "id": "answer",
+      "type": "answer-reveal",
+      "durationInFrames": 277,
+      "transitionToNextFrames": 9,
+      "props": {
+        "showConfetti": true,
+        "showKeyTakeaway": true
+      }
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "durationInFrames": 392,
+      "props": {
+        "headline": "Mau latihan?",
+        "offer": "110 soal Tryout Gratis BedahSKD",
+        "categories": ["TWK", "TIU", "TKP"],
+        "durationText": "100 menit",
+        "benefit": "Dapatkan peta kelemahanmu.",
+        "ctaLabel": "Link di bio, gratis!",
+        "website": "bedahskd.online",
+        "instagram": "@bedahskd.cpns"
+      }
+    }
+  ],
+  "captions": {
+    "source": "content/tiu/deret-angka-001/captions.srt",
+    "style": "sentence"
+  },
+  "social": {
+    "caption": "2, 5, 10, 17, 26, berapa selanjutnya? 🔍\n\nKuncinya, lihat selisihnya: 3, 5, 7, 9, lalu 11. Jadi jawabannya 37 (C)!\n\nMau latihan lagi? Ikuti Tryout Gratis BedahSKD:\n✅ 110 soal\n✅ 100 menit\n✅ TWK, TIU, dan TKP\n✅ Peta kelemahan setelah selesai\n\nCoba sekarang: bedahskd.online — link di bio.\n@bedahskd.cpns",
+    "hashtags": [
+      "#BedahSKD",
+      "#CPNS",
+      "#SKDCPNS",
+      "#TryoutCPNS",
+      "#TIU",
+      "#DeretAngka"
+    ],
+    "website": "bedahskd.online",
+    "instagram": "@bedahskd.cpns"
+  },
+  "editorialNotes": [
+    "Draft migrated from the supplied V1 project. Product claims and CTA details must be reconfirmed before publication.",
+    "Review visible copy against the original scene PNGs. The V1 hook and options visuals were previously identified as differing slightly from the voice-over wording.",
+    "musicVolume is a provisional starting value only and must be tuned during audio quality control.",
+    "The original narration_mix.m4a is retained as a reference asset and must not be played together with the separate voice-over and music stems."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "bedahskd-reels-deret-angka",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instagram Reels TIU Deret Angka — BedahSKD",
+  "scripts": {
+    "start": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts BedahSKD dist/BedahSKD_Reels_Deret_Angka.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/renderer": "^4.0.0",
+    "remotion": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "typescript": "^5.8.0"
+  }
+}

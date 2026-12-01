@@ -1,0 +1,29 @@
+{
+  "contentId": "tiu-deret-angka-001",
+  "title": "Bedah Soal Deret Angka",
+  "category": "TIU",
+  "topic": "Deret Angka",
+  "template": "question-breakdown",
+  "status": "draft",
+  "renderedAt": "2026-11-29T15:52:12.860Z",
+  "durationInFrames": 1803,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "codec": "h264",
+  "pixelFormat": "yuv420p",
+  "outputFiles": [
+    "video.mp4",
+    "thumbnail.png",
+    "captions.srt",
+    "social-caption.txt",
+    "render-manifest.json",
+    "quality-report.json"
+  ],
+  "editorialNotes": [
+    "Draft migrated from the supplied V1 project. Product claims and CTA details must be reconfirmed before publication.",
+    "Review visible copy against the original scene PNGs. The V1 hook and options visuals were previously identified as differing slightly from the voice-over wording.",
+    "musicVolume is a provisional starting value only and must be tuned during audio quality control.",
+    "The original narration_mix.m4a is retained as a reference asset and must not be played together with the separate voice-over and music stems."
+  ]
+}

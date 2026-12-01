@@ -1,0 +1,61 @@
+{
+  "contentId": "tiu-deret-angka-001",
+  "checkedAt": "2026-11-29T15:52:12.860Z",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Video stream exists",
+      "pass": true
+    },
+    {
+      "name": "H.264 codec",
+      "pass": true
+    },
+    {
+      "name": "YUV420P pixel format",
+      "pass": true
+    },
+    {
+      "name": "Output dimensions",
+      "pass": true
+    },
+    {
+      "name": "Frame rate",
+      "pass": true
+    },
+    {
+      "name": "Duration within one frame",
+      "pass": true
+    },
+    {
+      "name": "Audio stream when audio configured",
+      "pass": true
+    },
+    {
+      "name": "Audio sample peak below clipping threshold",
+      "pass": true
+    },
+    {
+      "name": "Thumbnail exists",
+      "pass": true
+    }
+  ],
+  "actualDuration": 60.1,
+  "expectedDuration": 60.1,
+  "audioPeakDb": -2.8,
+  "streams": [
+    {
+      "codecType": "video",
+      "codecName": "h264",
+      "pixelFormat": "yuv420p",
+      "width": 1080,
+      "height": 1920,
+      "frameRate": "30/1"
+    },
+    {
+      "codecType": "audio",
+      "codecName": "aac",
+      "frameRate": "0/0"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "twk-konsep-001",
+  "status": "draft",
+  "title": "Mengenal Fungsi Konstitusi",
+  "category": "TWK",
+  "topic": "Konstitusi",
+  "template": "concept-explainer",
+  "video": {"width": 1080, "height": 1920, "fps": 30, "expectedDurationInFrames": 882},
+  "brand": {"theme": "bedahskd", "mascot": true, "progressBar": true},
+  "concept": {
+    "title": "Apa fungsi konstitusi?",
+    "definition": "Konstitusi merupakan hukum dasar yang menjadi landasan penyelenggaraan negara.",
+    "keyPoints": [
+      "Menjadi dasar dalam penyelenggaraan kehidupan bernegara.",
+      "Mengatur lembaga negara dan kewenangannya.",
+      "Menjadi rujukan dalam pembentukan peraturan perundang-undangan."
+    ],
+    "example": {
+      "title": "Contoh penerapan",
+      "body": "Penyelenggaraan kekuasaan lembaga negara harus berpedoman pada ketentuan konstitusi."
+    }
+  },
+  "scenes": [
+    {"id": "hook", "type": "hook", "durationInFrames": 150, "transitionToNextFrames": 12, "props": {"headline": "PAHAMI KONSEP TWK", "highlight": "FUNGSI KONSTITUSI", "supportingText": "Bukan sekadar menghafal istilah."}},
+    {"id": "concept", "type": "concept", "durationInFrames": 210, "transitionToNextFrames": 12, "props": {"showDefinition": true}},
+    {"id": "example", "type": "example", "durationInFrames": 240, "transitionToNextFrames": 12, "props": {"showExample": true}},
+    {"id": "takeaway", "type": "key-takeaway", "durationInFrames": 150, "transitionToNextFrames": 12, "props": {"showKeyPoints": true}},
+    {"id": "cta", "type": "cta", "durationInFrames": 180, "props": {"headline": "Belajar lebih terarah", "ctaLabel": "Latihan bersama BedahSKD"}}
+  ],
+  "captions": {"enabled": false, "style": "sentence", "position": "lower"},
+  "social": {"caption": "Kenali fungsi konstitusi sebagai hukum dasar dalam penyelenggaraan negara. Pelajari konsep, contoh, dan penerapannya.", "hashtags": ["#BedahSKD", "#TWK", "#Konstitusi", "#CPNS"]},
+  "editorialNotes": ["Contoh pilot teknis berstatus draft.", "Definisi dan key points harus ditinjau oleh reviewer materi TWK sebelum publikasi.", "Contoh ini bukan pengganti kajian terhadap materi dan peraturan yang berlaku."]
+}

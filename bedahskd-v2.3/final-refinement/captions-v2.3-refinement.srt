@@ -1,0 +1,71 @@
+1
+00:00:00,120 --> 00:00:02,908
+Deret ini terlihat mudah, tapi banyak yang keliru.
+
+2
+00:00:03,201 --> 00:00:04,458
+Coba jawab sebelum pembahasan!
+
+3
+00:00:04,920 --> 00:00:10,485
+Dua, lima, sepuluh, tujuh belas, dua puluh enam.
+
+4
+00:00:11,101 --> 00:00:12,189
+Berikutnya berapa?
+
+5
+00:00:12,857 --> 00:00:16,672
+A, tiga puluh tiga. B, tiga puluh lima.
+
+6
+00:00:17,237 --> 00:00:21,263
+C, tiga puluh tujuh. D, tiga puluh sembilan.
+
+7
+00:00:21,820 --> 00:00:24,804
+E, empat puluh satu. Pilih sekarang!
+
+8
+00:00:25,377 --> 00:00:30,066
+Cari selisihnya: tiga, lima, tujuh, sembilan.
+
+9
+00:00:30,418 --> 00:00:37,091
+Selisih bertambah dua dan membentuk bilangan ganjil berurutan.
+
+10
+00:00:37,787 --> 00:00:40,455
+Jadi selisih berikutnya sebelas.
+
+11
+00:00:41,193 --> 00:00:46,314
+Dua puluh enam tambah sebelas sama dengan tiga puluh tujuh.
+
+12
+00:00:47,033 --> 00:00:49,576
+Jawabannya C, tiga puluh tujuh.
+
+13
+00:00:50,401 --> 00:00:53,253
+Jangan terpancing pola yang hanya cocok di awal.
+
+14
+00:00:53,848 --> 00:00:56,391
+Pola harus konsisten untuk semua angka.
+
+15
+00:00:56,953 --> 00:01:01,499
+Mau latihan? Coba seratus sepuluh soal Tryout Gratis Bedah SKD.
+
+16
+00:01:02,025 --> 00:01:05,519
+TWK, TIU, TKP dalam seratus menit.
+
+17
+00:01:05,674 --> 00:01:07,318
+Dapatkan peta kelemahanmu.
+
+18
+00:01:07,939 --> 00:01:09,385
+Link di bio, gratis!

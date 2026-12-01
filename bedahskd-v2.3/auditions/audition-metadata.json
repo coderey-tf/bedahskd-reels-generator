@@ -1,0 +1,116 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "script": "Deret ini terlihat mudah, tapi banyak yang keliru. Coba jawab sebelum pembahasan! Dua, lima, sepuluh, tujuh belas, dua puluh enam. Berikutnya berapa? Cari selisihnya: tiga, lima, tujuh, sembilan. Selisih bertambah dua dan membentuk bilangan ganjil berurutan.",
+  "extendedLibraryIdVoices": [
+    {
+      "id": "id-id-assistant-1",
+      "type": "prebuilt",
+      "display_name": "Digital Assistant 1",
+      "language_code": "id-ID",
+      "region_code": "ID",
+      "accent": "Jakarta Gaul",
+      "persona": "Companion & Peer / Digital Assistant (Parent)",
+      "context": "Conversational / Edu",
+      "gender": "male",
+      "pitch": "low",
+      "description": "Adult Parent from Jakarta, Indonesia. Speaks Indonesian with a Jakarta Gaul accent. Currently sitting next to you on the bus. Voice is relaxed, casual, and conversational."
+    },
+    {
+      "id": "id-id-podcaster-1",
+      "type": "prebuilt",
+      "display_name": "Podcaster 1",
+      "language_code": "id-ID",
+      "region_code": "ID",
+      "accent": "Standard Indonesian",
+      "persona": "News & Podcast Host / Podcaster (Radio News Reader)",
+      "context": "Content & Media",
+      "gender": "male",
+      "pitch": "medium",
+      "description": "28-year-old Radio Host from Jakarta, Indonesia. Speaks Standard Indonesian with a neutral Jakarta accent. Voice is clear, confident, and natural."
+    },
+    {
+      "id": "id-id-podcaster-2",
+      "type": "prebuilt",
+      "display_name": "Podcaster 2",
+      "language_code": "id-ID",
+      "region_code": "ID",
+      "accent": "Madurese",
+      "persona": "News & Podcast Host / Podcaster (Journalist)",
+      "context": "Content & Media",
+      "gender": "female",
+      "pitch": "medium",
+      "description": "Adult Journalist from Madura, Indonesia. Speaks Indonesian with a warm Madurese accent. Tone is empathetic, reflective, calm, and reassuring."
+    },
+    {
+      "id": "id-id-podcaster-3",
+      "type": "prebuilt",
+      "display_name": "Podcaster 3",
+      "language_code": "id-ID",
+      "region_code": "ID",
+      "accent": "Madurese",
+      "persona": "News & Podcast Host / Podcaster (Journalist)",
+      "context": "Content & Media",
+      "gender": "male",
+      "pitch": "low",
+      "description": "Adult Journalist from Madura, Indonesia. Speaks Indonesian with a Madurese accent. Voice is low, calm, and relaxed."
+    },
+    {
+      "id": "id-id-storyteller-1",
+      "type": "prebuilt",
+      "display_name": "Storyteller 1",
+      "language_code": "id-ID",
+      "region_code": "ID",
+      "accent": "Jakarta Gaul",
+      "persona": "Storyteller & Narrator",
+      "context": "Content & Media",
+      "gender": "female",
+      "pitch": "medium",
+      "description": "Young adult Storyteller from Jakarta, Indonesia. Speaks Indonesian with a Jakarta Gaul accent. Voice is relaxed, calm, and natural."
+    },
+    {
+      "id": "id-id-tutor-1",
+      "type": "prebuilt",
+      "display_name": "Tutor 1",
+      "language_code": "id-ID",
+      "region_code": "ID",
+      "accent": "Standard Indonesian",
+      "persona": "Educational Tutor (Math Tutor)",
+      "context": "Conversational / Edu",
+      "gender": "female",
+      "pitch": "low",
+      "description": "55-year-old Math Tutor from Jakarta, Indonesia. Speaks Standard Indonesian with a neutral Jakarta accent. Voice is warm, gentle, and reassuring."
+    }
+  ],
+  "candidates": [
+    {
+      "key": "voice-a",
+      "fileName": "voice-a-warm-tutor.wav",
+      "voiceId": "voice_z2srhkjnghjm",
+      "displayName": "BedahSKD Warm Conversational Tutor",
+      "gender": "male",
+      "languageCode": "id-ID",
+      "style": "warm, conversational, friendly tutor",
+      "model": "gemini-3.8-flash-tts"
+    },
+    {
+      "key": "voice-b",
+      "fileName": "voice-b-energetic-host.wav",
+      "voiceId": "voice_6b48vtf3burs",
+      "displayName": "BedahSKD Energetic Educational Host",
+      "gender": "female",
+      "languageCode": "id-ID",
+      "style": "upbeat, expressive educational host",
+      "model": "gemini-3.8-flash-tts"
+    },
+    {
+      "key": "voice-c",
+      "fileName": "voice-c-calm-educator.wav",
+      "voiceId": "voice_a5axjwwxfiy0",
+      "displayName": "BedahSKD Calm Intelligent Educator",
+      "gender": "male",
+      "languageCode": "id-ID",
+      "style": "calm, measured, clear educator",
+      "model": "gemini-3.8-flash-tts"
+    }
+  ]
+}

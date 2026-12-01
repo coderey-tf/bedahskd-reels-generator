@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tiu-aritmetika-001",
+  "status": "draft",
+  "title": "Bedah Soal Persentase",
+  "category": "TIU",
+  "topic": "Aritmetika dan Persentase",
+  "template": "question-breakdown",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "expectedDurationInFrames": 780
+  },
+  "brand": {
+    "theme": "bedahskd",
+    "mascot": true,
+    "progressBar": true
+  },
+  "question": {
+    "type": "arithmetic",
+    "text": "Berapakah 25% dari 240?",
+    "expression": "25% × 240",
+    "options": [
+      {
+        "label": "A",
+        "value": 40
+      },
+      {
+        "label": "B",
+        "value": 50
+      },
+      {
+        "label": "C",
+        "value": 60
+      },
+      {
+        "label": "D",
+        "value": 70
+      },
+      {
+        "label": "E",
+        "value": 80
+      }
+    ],
+    "correctAnswer": "C",
+    "expectedResult": 60
+  },
+  "explanation": {
+    "type": "arithmetic",
+    "result": 60,
+    "steps": [
+      "Ubah 25% menjadi 25 per 100 atau seperempat.",
+      "Hitung 240 dibagi 4.",
+      "Hasilnya adalah 60."
+    ],
+    "keyTakeaway": "Persentase dapat diubah menjadi pecahan untuk mempermudah perhitungan."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "durationInFrames": 150,
+      "transitionToNextFrames": 12,
+      "props": {
+        "headline": "SOAL PERSENTASE",
+        "highlight": "BISA DIHITUNG CEPAT",
+        "supportingText": "Coba kerjakan sebelum melihat pembahasan."
+      }
+    },
+    {
+      "id": "question",
+      "type": "question",
+      "durationInFrames": 150,
+      "transitionToNextFrames": 12,
+      "props": {
+        "prompt": "Berapakah 25% dari 240?",
+        "visualizer": "arithmetic"
+      }
+    },
+    {
+      "id": "options",
+      "type": "options",
+      "durationInFrames": 150,
+      "transitionToNextFrames": 12,
+      "props": {
+        "instruction": "Pilih jawabanmu!",
+        "stagger": true
+      }
+    },
+    {
+      "id": "explanation",
+      "type": "explanation",
+      "durationInFrames": 210,
+      "transitionToNextFrames": 12,
+      "props": {
+        "visualizer": "step-by-step",
+        "showStepByStep": true
+      }
+    },
+    {
+      "id": "answer",
+      "type": "answer-reveal",
+      "durationInFrames": 90,
+      "transitionToNextFrames": 12,
+      "props": {
+        "showConfetti": true,
+        "showKeyTakeaway": true
+      }
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "durationInFrames": 90,
+      "props": {
+        "headline": "Latihan lagi bersama BedahSKD",
+        "ctaLabel": "Cek tryout di link bio"
+      }
+    }
+  ],
+  "captions": {
+    "enabled": false,
+    "style": "sentence",
+    "position": "lower"
+  },
+  "social": {
+    "caption": "Latihan soal persentase: 25% dari 240 adalah 60. Coba kerjakan dan cek langkah penyelesaiannya.",
+    "hashtags": [
+      "#BedahSKD",
+      "#TIU",
+      "#Aritmetika",
+      "#CPNS"
+    ]
+  },
+  "editorialNotes": [
+    "Contoh pilot teknis berstatus draft.",
+    "Tinjau kembali kesesuaian soal dan tingkat kesulitan sebelum publikasi.",
+    "CTA sengaja tidak memuat klaim fitur tryout yang belum dikonfirmasi."
+  ]
+}
