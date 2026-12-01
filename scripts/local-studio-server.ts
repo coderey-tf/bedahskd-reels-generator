@@ -11,7 +11,9 @@ import {
   assertValidSlug,
   createStarterTemplateConfig,
   discoverContentFiles,
+  importReelJsonToContent,
   listPublicAudioAssets,
+  listReelSourceFiles,
   readStudioPreferences,
   resolveSafeOutputDir,
   resolveSafeSubpath,
@@ -68,7 +70,11 @@ const CreateProjectBodySchema = z.object({
   category: z.enum(['TIU', 'TWK', 'TKP']),
   topic: z.string().min(1),
   template: z.enum(['question-breakdown', 'concept-explainer']),
-  questionType: z.enum(['number-sequence', 'arithmetic']).optional(),
+  questionType: z.enum(['number-sequence', 'arithmetic', 'analogy']).optional(),
+});
+
+const ImportReelBodySchema = z.object({
+  fileName: z.string().min(1),
 });
 
 const DuplicateProjectBodySchema = z.object({
@@ -429,6 +435,20 @@ export function createStudioServer(projectRoot = process.cwd()) {
         const discovered = await discoverContentFiles(projectRoot);
         const projects = await Promise.all(discovered.map((entry) => buildProjectSummary(projectRoot, entry, prefs)));
         sendJson(res, 200, {projects, defaultOutputRoot: prefs.defaultOutputRoot});
+        return;
+      }
+
+      if (pathname === '/api/reels-sources' && method === 'GET') {
+        const items = await listReelSourceFiles(projectRoot);
+        sendJson(res, 200, {items});
+        return;
+      }
+
+      if (pathname === '/api/reels-import' && method === 'POST') {
+        const body = ImportReelBodySchema.parse(await readJsonBody(req));
+        const imported = await importReelJsonToContent(projectRoot, body.fileName);
+        await rebuildContentRegistry(projectRoot);
+        sendJson(res, 201, imported);
         return;
       }
 

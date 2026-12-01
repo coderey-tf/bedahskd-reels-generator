@@ -67,7 +67,7 @@ export const OptionsScene: React.FC<SceneRenderContext> = ({config, scene, scene
               >
                 {option.label}
               </div>
-              <div style={{fontSize: 38, fontWeight: fontWeights.math, fontVariantNumeric: 'tabular-nums'}}>
+              <div style={{fontSize: typeof option.value === 'string' && String(option.value).length > 18 ? 29 : typeof option.value === 'string' && String(option.value).length > 11 ? 34 : 38, fontWeight: fontWeights.math, fontVariantNumeric: 'tabular-nums', lineHeight: 1.2}}>
                 {String(option.value)}
               </div>
             </div>

@@ -210,7 +210,11 @@ export const QuestionScene: React.FC<SceneRenderContext> = ({config, scene, scen
                 >
                   {question?.type === 'number-sequence'
                     ? 'Perhatikan perubahan dari satu angka ke angka berikutnya.'
-                    : 'Cermati hubungan angka sebelum memilih jawaban.'}
+                    : question?.type === 'analogy'
+                      ? config.topic.toLowerCase().includes('analogi')
+                        ? 'Temukan hubungan kata, lalu cari pasangan yang setara.'
+                        : 'Pahami inti soal, lalu eliminasi opsi yang tidak tepat.'
+                      : 'Cermati hubungan angka sebelum memilih jawaban.'}
                 </div>
 
                 <div

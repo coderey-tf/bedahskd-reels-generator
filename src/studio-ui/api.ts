@@ -22,9 +22,28 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   return payload as T;
 }
 
+export interface ReelSourceItem {
+  fileName: string;
+  id: string;
+  subtes: 'TIU' | 'TWK' | 'TKP';
+  topik: string;
+  soal: string;
+  hasCachedVoice: boolean;
+  alreadyImported: boolean;
+}
+
 export const studioApi = {
   listProjects: () =>
     requestJson<{projects: ProjectSummary[]; defaultOutputRoot: string}>('/api/projects'),
+
+  listReelSources: () =>
+    requestJson<{items: ReelSourceItem[]}>('/api/reels-sources'),
+
+  importReelSource: (fileName: string) =>
+    requestJson<{id: string; config: VideoConfig}>('/api/reels-import', {
+      method: 'POST',
+      body: JSON.stringify({fileName}),
+    }),
 
   getProject: (id: string) => requestJson<ProjectSummary>(`/api/projects/${id}`),
 
@@ -34,7 +53,7 @@ export const studioApi = {
     category: 'TIU' | 'TWK' | 'TKP';
     topic: string;
     template: 'question-breakdown' | 'concept-explainer';
-    questionType?: 'number-sequence' | 'arithmetic';
+    questionType?: 'number-sequence' | 'arithmetic' | 'analogy';
   }) => requestJson<{id: string; config: VideoConfig}>('/api/projects', {method: 'POST', body: JSON.stringify(body)}),
 
   duplicateProject: (id: string, body: {newId: string; newTitle?: string; copyAudio: boolean}) =>

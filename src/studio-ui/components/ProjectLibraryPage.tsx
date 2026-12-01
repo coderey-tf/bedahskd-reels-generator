@@ -1,5 +1,5 @@
 import React, {useMemo, useState} from 'react';
-import {studioApi} from '../api';
+import {studioApi, type ReelSourceItem} from '../api';
 import type {ProjectSummary, RenderState} from '../types';
 
 interface ProjectLibraryPageProps {
@@ -40,7 +40,10 @@ export const ProjectLibraryPage: React.FC<ProjectLibraryPageProps> = ({
   const [newCategory, setNewCategory] = useState<'TIU' | 'TWK' | 'TKP'>('TIU');
   const [newTopic, setNewTopic] = useState('Deret Angka');
   const [newTemplate, setNewTemplate] = useState<'question-breakdown' | 'concept-explainer'>('question-breakdown');
-  const [newQuestionType, setNewQuestionType] = useState<'number-sequence' | 'arithmetic'>('number-sequence');
+  const [newQuestionType, setNewQuestionType] = useState<'number-sequence' | 'arithmetic' | 'analogy'>('number-sequence');
+
+  const [importOpen, setImportOpen] = useState(false);
+  const [reelSources, setReelSources] = useState<ReelSourceItem[]>([]);
 
   const [dupTarget, setDupTarget] = useState<ProjectSummary | null>(null);
   const [dupId, setDupId] = useState('');
@@ -132,6 +135,34 @@ export const ProjectLibraryPage: React.FC<ProjectLibraryPageProps> = ({
     URL.revokeObjectURL(url);
   }
 
+  async function handleOpenImportModal() {
+    try {
+      setBusy(true);
+      const data = await studioApi.listReelSources();
+      setReelSources(data.items);
+      setImportOpen(true);
+    } catch (error) {
+      onNotify(error instanceof Error ? error.message : String(error), 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleImportReel(item: ReelSourceItem) {
+    try {
+      setBusy(true);
+      const created = await studioApi.importReelSource(item.fileName);
+      setImportOpen(false);
+      await onRefresh();
+      onNotify(`Berhasil mengimpor "${item.fileName}" ke workspace Studio.`);
+      onOpenProject(created.id);
+    } catch (error) {
+      onNotify(error instanceof Error ? error.message : String(error), 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function handleToggleArchive(project: ProjectSummary) {
     try {
       setBusy(true);
@@ -179,6 +210,9 @@ export const ProjectLibraryPage: React.FC<ProjectLibraryPageProps> = ({
               Simpan Path
             </button>
           </div>
+          <button type="button" className="btn" disabled={busy} onClick={handleOpenImportModal}>
+            Impor dari reels/
+          </button>
           <button
             type="button"
             className="btn btn-gold"
@@ -405,10 +439,11 @@ export const ProjectLibraryPage: React.FC<ProjectLibraryPageProps> = ({
                   <select
                     className="select"
                     value={newQuestionType}
-                    onChange={(e) => setNewQuestionType(e.target.value as 'number-sequence' | 'arithmetic')}
+                    onChange={(e) => setNewQuestionType(e.target.value as 'number-sequence' | 'arithmetic' | 'analogy')}
                   >
                     <option value="number-sequence">Number Sequence (Deret)</option>
                     <option value="arithmetic">Arithmetic (Aritmetika)</option>
+                    <option value="analogy">Verbal / Pilihan Ganda Teks (Analogi, TWK, TKP)</option>
                   </select>
                 </div>
               ) : null}
@@ -422,6 +457,74 @@ export const ProjectLibraryPage: React.FC<ProjectLibraryPageProps> = ({
               </button>
             </div>
           </form>
+        </div>
+      ) : null}
+
+      {importOpen ? (
+        <div className="modal-backdrop">
+          <div className="modal-card" style={{maxWidth: 620}}>
+            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+              <div style={{fontSize: 16, fontWeight: 800}}>Impor Soal dari Folder reels/</div>
+              <button type="button" className="btn btn-sm" onClick={() => setImportOpen(false)}>
+                Tutup
+              </button>
+            </div>
+            <div style={{fontSize: 12, color: 'var(--text-muted)'}}>
+              Mengonversi file JSON di folder <code>reels/</code> ke workspace Studio (<code>content/</code>) agar bisa diedit, dipreview, dan dirender langsung di UI.
+            </div>
+            <div style={{display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 340, overflowY: 'auto'}}>
+              {reelSources.length === 0 ? (
+                <div style={{fontSize: 13, color: 'var(--text-muted)'}}>Tidak ada file valid di folder reels/.</div>
+              ) : (
+                reelSources.map((item) => (
+                  <div
+                    key={item.fileName}
+                    style={{
+                      padding: 10,
+                      borderRadius: 'var(--radius-sm)',
+                      border: '1px solid var(--border-subtle)',
+                      background: 'rgba(255,255,255,0.03)',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: 10,
+                    }}
+                  >
+                    <div style={{minWidth: 0}}>
+                      <div style={{display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap'}}>
+                        <strong className="mono">{item.fileName}</strong>
+                        <span className="badge badge-cyan">{item.subtes}</span>
+                        <span className="badge">{item.topik}</span>
+                        {item.hasCachedVoice ? <span className="badge badge-pass">Audio Voice A siap</span> : null}
+                      </div>
+                      <div style={{fontSize: 12, color: 'var(--text-soft)', marginTop: 4}}>{item.soal}</div>
+                    </div>
+                    {item.alreadyImported ? (
+                      <button
+                        type="button"
+                        className="btn btn-cyan btn-sm"
+                        onClick={() => {
+                          setImportOpen(false);
+                          onOpenProject(item.id);
+                        }}
+                      >
+                        Buka
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className="btn btn-gold btn-sm"
+                        disabled={busy}
+                        onClick={() => void handleImportReel(item)}
+                      >
+                        Impor &amp; Buka
+                      </button>
+                    )}
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
         </div>
       ) : null}
 

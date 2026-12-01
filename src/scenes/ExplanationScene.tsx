@@ -29,8 +29,15 @@ export const ExplanationScene: React.FC<SceneRenderContext> = ({config, scene, s
     config.question?.type === 'number-sequence' && explanation?.type === 'number-sequence';
   const isArithmetic =
     config.question?.type === 'arithmetic' && explanation?.type === 'arithmetic';
+  const isAnalogy = explanation?.type === 'analogy';
   const showMascot = config.brand.mascot;
-  const stageBadge = isSequence ? getSequenceStageLabel(frame, scene.durationInFrames) : 'LANGKAH SOLUSI';
+  const stageBadge = isSequence
+    ? getSequenceStageLabel(frame, scene.durationInFrames)
+    : isAnalogy
+      ? config.topic.toLowerCase().includes('analogy') || config.topic.toLowerCase().includes('analogi')
+        ? 'CARI HUBUNGAN'
+        : 'BEDAH SOAL'
+      : 'LANGKAH SOLUSI';
   const s = scene.durationInFrames / 459;
   const diffStartFrame = Math.round(42 * s);
   const diffIntervalFrames = Math.round(27 * s);
@@ -232,6 +239,24 @@ export const ExplanationScene: React.FC<SceneRenderContext> = ({config, scene, s
         ) : null}
 
         {!config.question && !explanation ? <VisualizerRenderer scene={scene} /> : null}
+
+        {config.question?.type === 'analogy' && explanation?.type === 'analogy' ? (
+          <div style={{display: 'flex', flexDirection: 'column', gap: 18}}>
+            <div style={{position: 'relative', display: 'flex', alignItems: 'center', gap: 20}}>
+              <div style={{flex: 1, padding: '27px 30px', borderRadius: radii.lg, background: 'linear-gradient(135deg, rgba(16, 40, 82, 0.8), rgba(8, 22, 50, 0.88))', border: '1px solid rgba(35, 205, 194, 0.3)', fontSize: 31, lineHeight: 1.35, fontWeight: 750}}>
+                {explanation.steps[0]}
+              </div>
+              {showMascot ? <BrandMascot size={220} behavior="explaining" cues={[{atFrame: 12, durationFrames: 38, lensGlow: 0.72}]} glow glowColor="rgba(35, 205, 194, 0.28)" entrance delay={8} /> : null}
+            </div>
+            {explanation.steps.slice(1).map((step, index) => (
+              <div key={`${index}-${step}`} style={{...fadeUpStyle(frame, 22 + index * 18, 14), display: 'flex', alignItems: 'center', gap: 18, padding: '20px 25px', borderRadius: radii.md, background: 'rgba(35, 205, 194, 0.1)', border: '1px solid rgba(35, 205, 194, 0.24)', fontSize: 27, lineHeight: 1.35, color: brandColors.softWhite}}>
+                <span style={{flexShrink: 0, color: brandColors.turquoise, fontSize: 20, fontWeight: 900}}>{String(index + 2).padStart(2, '0')}</span>
+                {step}
+              </div>
+            ))}
+            <div style={{padding: '15px 20px', borderRadius: radii.md, background: 'rgba(255, 208, 92, 0.12)', color: brandColors.gold, fontSize: 23, fontWeight: 800}}>{explanation.keyTakeaway}</div>
+          </div>
+        ) : null}
       </div>
     </SceneFrame>
   );

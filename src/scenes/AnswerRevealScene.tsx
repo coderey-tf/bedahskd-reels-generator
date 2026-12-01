@@ -14,7 +14,10 @@ export const AnswerRevealScene: React.FC<SceneRenderContext> = ({config, scene, 
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const answer = config.question?.options.find((option) => option.label === config.question?.correctAnswer);
-  const result = config.explanation?.result ?? answer?.value;
+  const result = config.explanation?.type === 'analogy' ? answer?.value : config.explanation?.result ?? answer?.value;
+  const resultText = String(result ?? '—');
+  const resultFontSize =
+    resultText.length <= 3 ? 132 : resultText.length <= 7 ? 104 : resultText.length <= 12 ? 78 : 58;
   const keyTakeaway = config.explanation?.keyTakeaway;
   const showTakeaway = Boolean(keyTakeaway) && propBoolean(scene, 'showKeyTakeaway', true);
   const showMascot = config.brand.mascot;
@@ -83,7 +86,7 @@ export const AnswerRevealScene: React.FC<SceneRenderContext> = ({config, scene, 
                 background: `linear-gradient(145deg, ${brandColors.turquoise}, ${brandColors.blue})`,
                 border: '2px solid rgba(255, 255, 255, 0.45)',
                 color: brandColors.navy,
-                fontSize: 132,
+                fontSize: resultFontSize,
                 fontWeight: fontWeights.primaryHeadline,
                 fontVariantNumeric: 'tabular-nums',
                 boxShadow: '0 26px 80px rgba(35, 205, 194, 0.32)',
@@ -102,7 +105,7 @@ export const AnswerRevealScene: React.FC<SceneRenderContext> = ({config, scene, 
                   }}
                 />
               ) : null}
-              {String(result ?? '—')}
+              {resultText}
             </div>
         </div>
 

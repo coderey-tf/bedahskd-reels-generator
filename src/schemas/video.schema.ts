@@ -40,6 +40,13 @@ export const ArithmeticQuestionSchema = z.object({
   expectedResult: z.number(),
 });
 
+export const AnalogyQuestionSchema = z.object({
+  type: z.literal('analogy'),
+  text: z.string().min(1),
+  options: z.array(QuestionOptionSchema).min(2),
+  correctAnswer: z.string().min(1),
+});
+
 export const NumberSequenceExplanationSchema = z.object({
   type: z.literal('number-sequence'),
   differences: z.array(z.number()).min(1),
@@ -52,6 +59,12 @@ export const NumberSequenceExplanationSchema = z.object({
 export const ArithmeticExplanationSchema = z.object({
   type: z.literal('arithmetic'),
   result: z.number(),
+  steps: z.array(z.string().min(1)).min(1),
+  keyTakeaway: z.string().min(1),
+});
+
+export const AnalogyExplanationSchema = z.object({
+  type: z.literal('analogy'),
   steps: z.array(z.string().min(1)).min(1),
   keyTakeaway: z.string().min(1),
 });
@@ -128,8 +141,8 @@ const BaseVideoSchema = z.object({
   }),
   brand: z.object({theme: z.string().min(1).default('bedahskd'), mascot: z.boolean().default(true), progressBar: z.boolean().default(true)}),
   audio: AudioConfigSchema,
-  question: z.union([NumberSequenceQuestionSchema, ArithmeticQuestionSchema]).optional(),
-  explanation: z.union([NumberSequenceExplanationSchema, ArithmeticExplanationSchema]).optional(),
+  question: z.union([NumberSequenceQuestionSchema, ArithmeticQuestionSchema, AnalogyQuestionSchema]).optional(),
+  explanation: z.union([NumberSequenceExplanationSchema, ArithmeticExplanationSchema, AnalogyExplanationSchema]).optional(),
   concept: ConceptSchema.optional(),
   scenes: z.array(SceneConfigSchema).min(1),
   captions: CaptionsConfigSchema.default({}),
@@ -211,6 +224,9 @@ export const VideoConfigSchema = BaseVideoSchema.superRefine((config, context) =
           context.addIssue({code: z.ZodIssueCode.custom, path: ['explanation', 'result'], message: 'Arithmetic question, explanation, and correct option must agree.'});
         }
       }
+      if (config.question.type === 'analogy' && config.explanation.type === 'analogy' && answer?.value !== config.question.options.find((option) => option.label === config.question?.correctAnswer)?.value) {
+        context.addIssue({code: z.ZodIssueCode.custom, path: ['question', 'correctAnswer'], message: 'Correct answer must reference an existing option label.'});
+      }
     }
   }
 
@@ -234,6 +250,6 @@ export const VideoConfigSchema = BaseVideoSchema.superRefine((config, context) =
 
 export type VideoConfig = z.infer<typeof VideoConfigSchema>;
 export type SceneConfig = z.infer<typeof SceneConfigSchema>;
-export type QuestionConfig = z.infer<typeof NumberSequenceQuestionSchema> | z.infer<typeof ArithmeticQuestionSchema>;
+export type QuestionConfig = z.infer<typeof NumberSequenceQuestionSchema> | z.infer<typeof ArithmeticQuestionSchema> | z.infer<typeof AnalogyQuestionSchema>;
 export type CaptionCue = z.infer<typeof CaptionCueSchema>;
 export type CaptionWord = z.infer<typeof CaptionWordSchema>;

@@ -127,7 +127,7 @@ export const GeneralContentTab: React.FC<GeneralContentTabProps> = ({config, iss
     }
   };
 
-  const switchQuestionType = (nextType: 'number-sequence' | 'arithmetic') => {
+  const switchQuestionType = (nextType: 'number-sequence' | 'arithmetic' | 'analogy') => {
     if (config.question?.type === nextType) return;
     if (nextType === 'arithmetic') {
       onChange({
@@ -151,6 +151,30 @@ export const GeneralContentTab: React.FC<GeneralContentTabProps> = ({config, iss
           result: 60,
           steps: ['Ubah 25% menjadi 1/4.', 'Hitung 240 / 4 = 60.'],
           keyTakeaway: 'Sederhanakan persentase ke pecahan umum.',
+        },
+      });
+    } else if (nextType === 'analogy') {
+      onChange({
+        ...config,
+        question: {
+          type: 'analogy',
+          text: config.question?.text || 'PAGI : FAJAR = SENJA : ...',
+          options: [
+            {label: 'A', value: 'Siang'},
+            {label: 'B', value: 'Malam'},
+            {label: 'C', value: 'Magrib'},
+            {label: 'D', value: 'Terang'},
+            {label: 'E', value: 'Gelap'},
+          ],
+          correctAnswer: 'C',
+        },
+        explanation: {
+          type: 'analogy',
+          steps: [
+            'Identifikasi hubungan utama pada soal terlebih dahulu.',
+            'Eliminasi opsi pengecoh yang cakupannya tidak setara.',
+          ],
+          keyTakeaway: config.explanation?.keyTakeaway || 'Pastikan hubungan konsep antara soal dan jawaban benar-benar setara.',
         },
       });
     } else {
@@ -255,10 +279,11 @@ export const GeneralContentTab: React.FC<GeneralContentTabProps> = ({config, iss
             <select
               className="select"
               value={config.question?.type ?? 'number-sequence'}
-              onChange={(e) => switchQuestionType(e.target.value as 'number-sequence' | 'arithmetic')}
+              onChange={(e) => switchQuestionType(e.target.value as 'number-sequence' | 'arithmetic' | 'analogy')}
             >
               <option value="number-sequence">Number Sequence (Deret)</option>
               <option value="arithmetic">Arithmetic (Aritmetika)</option>
+              <option value="analogy">Verbal / Pilihan Ganda Teks (Analogi, TWK, TKP)</option>
             </select>
           </div>
         ) : null}

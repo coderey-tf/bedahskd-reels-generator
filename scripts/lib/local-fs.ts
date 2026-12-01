@@ -1,8 +1,15 @@
+import {execFile} from 'node:child_process';
 import {existsSync} from 'node:fs';
-import {mkdir, readdir, readFile, stat, writeFile} from 'node:fs/promises';
+import {copyFile, mkdir, readdir, readFile, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {promisify} from 'node:util';
+import {buildV2ReelConfig} from '../../src/content/reel-to-v2';
 import {calculateDurationInFrames} from '../../src/engine/timeline/timeline.mjs';
+import {ReelConfigSchema} from '../../src/schemas/reel.schema';
 import type {VideoConfig} from '../../src/schemas/video.schema';
+import {serializeSrt} from './srt.mjs';
+
+const execFileAsync = promisify(execFile);
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ALLOWED_AUDIO_EXTENSIONS = new Set(['.wav', '.mp3', '.m4a', '.aac', '.ogg']);
@@ -192,7 +199,7 @@ export function createStarterTemplateConfig(params: {
   category: 'TIU' | 'TWK' | 'TKP';
   topic: string;
   template: 'question-breakdown' | 'concept-explainer';
-  questionType?: 'number-sequence' | 'arithmetic';
+  questionType?: 'number-sequence' | 'arithmetic' | 'analogy';
 }): VideoConfig {
   const id = assertValidSlug(params.id);
   const isConcept = params.template === 'concept-explainer';
@@ -345,7 +352,44 @@ export function createStarterTemplateConfig(params: {
             keyTakeaway: 'Ubah persentase umum menjadi pecahan sederhana agar lebih cepat dihitung.',
           },
         }
-      : {
+      : qType === 'analogy'
+        ? {
+            question: {
+              type: 'analogy' as const,
+              text:
+                params.category === 'TWK'
+                  ? 'Manakah perilaku yang paling mencerminkan sila ke-2 Pancasila dalam pelayanan publik?'
+                  : params.category === 'TKP'
+                    ? 'Ketika rekan kerja kesulitan memenuhi target tim menjelang tenggat, sikap terbaik Anda adalah...'
+                    : 'PAGI : FAJAR = SENJA : ...',
+              options:
+                params.category === 'TIU'
+                  ? [
+                      {label: 'A', value: 'Siang'},
+                      {label: 'B', value: 'Malam'},
+                      {label: 'C', value: 'Magrib'},
+                      {label: 'D', value: 'Terang'},
+                      {label: 'E', value: 'Gelap'},
+                    ]
+                  : [
+                      {label: 'A', value: 'Opsi jawaban A'},
+                      {label: 'B', value: 'Opsi jawaban B'},
+                      {label: 'C', value: 'Opsi jawaban C (Tepat)'},
+                      {label: 'D', value: 'Opsi jawaban D'},
+                      {label: 'E', value: 'Opsi jawaban E'},
+                    ],
+              correctAnswer: 'C',
+            },
+            explanation: {
+              type: 'analogy' as const,
+              steps: [
+                'Identifikasi kata kunci atau hubungan utama pada soal.',
+                'Eliminasi opsi pengecoh yang cakupannya terlalu luas atau tidak setara.',
+              ],
+              keyTakeaway: 'Pastikan hubungan konsep antara soal dan jawaban benar-benar setara.',
+            },
+          }
+        : {
           question: {
             type: 'number-sequence' as const,
             text: 'Berapa angka berikutnya?',
@@ -392,7 +436,10 @@ export function createStarterTemplateConfig(params: {
       durationInFrames: 180,
       transitionToNextFrames: 8,
       transitionType: 'fade' as const,
-      props: {prompt: 'Berikutnya berapa?', visualizer: qType},
+      props: {
+        prompt: qType === 'analogy' ? questionAndExplanation.question.text : 'Berikutnya berapa?',
+        visualizer: qType,
+      },
     },
     {
       id: 'options',
@@ -443,4 +490,132 @@ export function createStarterTemplateConfig(params: {
     ...questionAndExplanation,
     scenes,
   };
+}
+
+export interface ReelSourceItem {
+  fileName: string;
+  id: string;
+  subtes: 'TIU' | 'TWK' | 'TKP';
+  topik: string;
+  soal: string;
+  hasCachedVoice: boolean;
+  alreadyImported: boolean;
+}
+
+export async function listReelSourceFiles(projectRoot: string): Promise<ReelSourceItem[]> {
+  const reelsDir = path.join(projectRoot, 'reels');
+  if (!existsSync(reelsDir)) return [];
+  const entries = (await readdir(reelsDir, {withFileTypes: true}))
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.json'))
+    .map((entry) => entry.name)
+    .sort();
+  const existing = await discoverContentFiles(projectRoot);
+  const existingIds = new Set(existing.map((item) => item.id));
+
+  const items: ReelSourceItem[] = [];
+  for (const fileName of entries) {
+    try {
+      const raw = JSON.parse(await readFile(path.join(reelsDir, fileName), 'utf8'));
+      const parsed = ReelConfigSchema.safeParse(raw);
+      if (!parsed.success) continue;
+      const source = parsed.data;
+      const voiceCacheDir = path.join(projectRoot, 'out', `voice-a-${source.id}`);
+      const hasCachedVoice = existsSync(path.join(voiceCacheDir, 'voiceover.wav'));
+      items.push({
+        fileName,
+        id: source.id,
+        subtes: source.subtes,
+        topik: source.topik,
+        soal: source.soal,
+        hasCachedVoice,
+        alreadyImported: existingIds.has(source.id),
+      });
+    } catch {
+      // Skip malformed reel JSON files.
+    }
+  }
+  return items;
+}
+
+export async function importReelJsonToContent(
+  projectRoot: string,
+  fileName: string,
+): Promise<{id: string; config: VideoConfig}> {
+  const safeFile = path.basename(fileName.trim());
+  if (!safeFile.endsWith('.json')) {
+    throw new Error('File reel harus berekstensi .json.');
+  }
+  const sourcePath = resolveSafeSubpath(path.join(projectRoot, 'reels'), safeFile);
+  if (!existsSync(sourcePath)) {
+    throw new Error(`File reel tidak ditemukan: reels/${safeFile}`);
+  }
+  const source = ReelConfigSchema.parse(JSON.parse(await readFile(sourcePath, 'utf8')));
+  const id = assertValidSlug(source.id);
+  const categoryFolder = source.subtes.toLowerCase();
+  const targetDir = path.join(projectRoot, 'content', categoryFolder, id);
+  const targetFile = path.join(targetDir, 'content.json');
+  if (existsSync(targetFile)) {
+    throw new Error(`Proyek "${id}" sudah ada di content/${categoryFolder}/${id}/content.json.`);
+  }
+
+  const voiceCacheDir = path.join(projectRoot, 'out', `voice-a-${id}`);
+  const publicAudioDir = path.join(projectRoot, 'public', 'content', id, 'audio');
+  const cachedLines = source.narasi.map((_, idx) => path.join(voiceCacheDir, `line${idx + 1}.wav`));
+  const cachedVo = path.join(voiceCacheDir, 'voiceover.wav');
+
+  let durations: number[];
+  let voiceoverRel: string | undefined;
+  if (cachedLines.every(existsSync) && existsSync(cachedVo)) {
+    durations = await Promise.all(
+      cachedLines.map(async (file) => {
+        const {stdout} = await execFileAsync('ffprobe', [
+          '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', file,
+        ]);
+        return Math.max(2, Number(stdout.trim()) || 4);
+      }),
+    );
+    await mkdir(publicAudioDir, {recursive: true});
+    await copyFile(cachedVo, path.join(publicAudioDir, 'voiceover.wav'));
+    voiceoverRel = `content/${id}/audio/voiceover.wav`;
+  } else {
+    // Estimate natural speaking pace (~2.3 words/sec) when Voice A hasn't been synthesized yet.
+    durations = source.narasi.map((line) => {
+      const words = line.trim().split(/\s+/).filter(Boolean).length;
+      return Math.max(3.8, Number((words / 2.3).toFixed(2)));
+    });
+  }
+
+  const defaultBgMusic = 'content/tiu-deret-angka-001/audio/background-music.wav';
+  const hasBgMusic = existsSync(path.join(projectRoot, 'public', defaultBgMusic));
+  const v2Config = buildV2ReelConfig(source, {
+    voiceover: voiceoverRel ?? '',
+    backgroundMusic: hasBgMusic ? defaultBgMusic : '',
+    durations,
+  });
+
+  const srtRel = `content/${categoryFolder}/${id}/captions.srt`;
+  const srtAbs = path.join(targetDir, 'captions.srt');
+  await mkdir(targetDir, {recursive: true});
+  await writeFile(srtAbs, serializeSrt(v2Config.captions.cues), 'utf8');
+
+  const finalConfig: VideoConfig = {
+    ...v2Config,
+    status: 'draft',
+    audio: {
+      ...v2Config.audio,
+      voiceover: voiceoverRel,
+      backgroundMusic: hasBgMusic ? defaultBgMusic : undefined,
+    },
+    captions: {
+      ...v2Config.captions,
+      source: srtRel,
+    },
+    editorialNotes: [
+      `Diimpor dari reels/${safeFile}.`,
+      ...(voiceoverRel ? ['Audio Voice A dari cache out/ ikut disalin ke folder publik proyek.'] : ['Belum ada file voiceover; unggah atau pilih audio di tab Audio & Subtitle.']),
+    ],
+  };
+
+  await writeFile(targetFile, `${JSON.stringify(finalConfig, null, 2)}\n`, 'utf8');
+  return {id, config: finalConfig};
 }

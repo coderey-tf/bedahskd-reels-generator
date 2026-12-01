@@ -153,4 +153,29 @@ describe('local studio filesystem guards & loopback API', () => {
     expect(val.issues.some((i) => i.path === 'question.correctAnswer')).toBe(true);
     expect(val.issues.some((i) => i.path === 'captions.cues')).toBe(true);
   });
+
+  it('creates verbal/text (analogy) projects and lists reels sources safely', async () => {
+    const createRes = await fetch(`${baseUrl}/api/projects`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        id: 'twk-pancasila-001',
+        title: 'Bedah Soal Pancasila',
+        category: 'TWK',
+        topic: 'Pengamalan Pancasila',
+        template: 'question-breakdown',
+        questionType: 'analogy',
+      }),
+    });
+    expect(createRes.status).toBe(201);
+    const created = (await createRes.json()) as {id: string; config: {question: {type: string}; category: string}};
+    expect(created.id).toBe('twk-pancasila-001');
+    expect(created.config.category).toBe('TWK');
+    expect(created.config.question.type).toBe('analogy');
+
+    const reelsRes = await fetch(`${baseUrl}/api/reels-sources`);
+    expect(reelsRes.status).toBe(200);
+    const reelsJson = (await reelsRes.json()) as {items: unknown[]};
+    expect(Array.isArray(reelsJson.items)).toBe(true);
+  });
 });
